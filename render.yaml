@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: mega-chat
+    env: python
+    buildCommand: pip install flask flask-socketio eventlet gunicorn
+    startCommand: gunicorn -k eventlet -w 1 messenger_cloud:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.9.18
